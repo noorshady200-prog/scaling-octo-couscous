@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المفرد والمثنى - نوران محمد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF9F0;--primary:#FF6B35;--secondary:#4ECDC4;
+  --accent:#FFE66D;--green:#22C55E;--text:#1A1A2E;
+  --shadow:0 8px 32px rgba(0,0,0,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Tajawal',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden;}
+.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 20% 10%,rgba(255,107,53,.07) 0%,transparent 50%),
+             radial-gradient(ellipse at 80% 90%,rgba(78,205,196,.07) 0%,transparent 50%);}
+
+/* ── HEADER ── */
+header{background:linear-gradient(135deg,#FF6B35,#FF8C42);padding:16px 20px 14px;text-align:center;color:white;box-shadow:0 4px 20px rgba(255,107,53,.4);position:relative;z-index:2;}
+.teacher-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);border-radius:50px;padding:5px 18px;margin-bottom:8px;font-size:.88rem;font-weight:700;}
+header h1{font-size:2rem;font-weight:900;text-shadow:2px 3px 0 rgba(0,0,0,.2);}
+header p{font-size:.9rem;opacity:.9;margin-top:3px;}
+.emoji-row{font-size:1.5rem;margin-top:5px;}
+
+/* ── TABS ── */
+.tabs{display:flex;justify-content:center;gap:10px;padding:16px 16px 0;flex-wrap:wrap;position:relative;z-index:1;}
+.tab-btn{background:white;border:3px solid transparent;border-radius:50px;padding:10px 22px;font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .25s;box-shadow:0 4px 12px rgba(0,0,0,.1);}
+.tab-btn:hover{transform:translateY(-2px);}
+.tab-btn.active{background:var(--primary);color:white;border-color:var(--primary);}
+
+/* ── SECTIONS ── */
+.section{display:none;padding:20px 16px 40px;position:relative;z-index:1;}
+.section.active{display:block;animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.section-title{text-align:center;font-size:1.4rem;font-weight:900;color:var(--primary);margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:8px;}
+
+/* ── WORD CARDS ── */
+.words-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:900px;margin:0 auto;}
+.word-card{background:white;border-radius:24px;padding:20px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;position:relative;overflow:hidden;transition:transform .2s;}
+.word-card:hover{transform:scale(1.015);}
+.word-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;}
+.word-card.eye::before{background:linear-gradient(90deg,#FF6B35,#FF8C42);}
+.word-card.foot::before{background:linear-gradient(90deg,#4ECDC4,#26A69A);}
+.word-card.hand::before{background:linear-gradient(90deg,#A855F7,#7C3AED);}
+.word-card.ear::before{background:linear-gradient(90deg,#22C55E,#16A34A);}
+.word-side{text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.word-img{font-size:2.8rem;width:62px;height:62px;background:var(--bg);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;}
+.word-img-dual{font-size:1.9rem;width:62px;height:62px;background:var(--bg);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;}
+.word-arabic{font-size:1.9rem;font-weight:900;line-height:1;}
+.word-english{font-size:.7rem;color:#999;font-family:'Fredoka One',sans-serif;}
+.word-translation{font-size:.75rem;color:#FF6B35;font-weight:700;margin-top:2px;}
+.word-type-badge{font-size:.6rem;font-weight:700;padding:3px 10px;border-radius:20px;color:white;}
+.badge-mufrad{background:var(--primary);}.badge-muthanna{background:var(--secondary);}
+.arrow-icon{font-size:1.3rem;background:var(--accent);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* ── PLAY BUTTON ── */
+.play-btn{
+  background:linear-gradient(135deg,#FF6B35,#FF8C42);
+  border:none;cursor:pointer;font-size:.88rem;font-weight:700;
+  padding:7px 14px;border-radius:50px;color:white;
+  font-family:'Tajawal',sans-serif;transition:all .2s;
+  display:inline-flex;align-items:center;gap:5px;
+  box-shadow:0 3px 10px rgba(255,107,53,.3);margin-top:3px;
+  min-width:88px;justify-content:center;
+}
+.play-btn:hover:not(:disabled){transform:scale(1.07);}
+.play-btn:disabled{opacity:.65;cursor:wait;}
+.play-btn.playing{animation:btnPulse .55s infinite alternate;background:linear-gradient(135deg,#c0392b,#e74c3c);}
+@keyframes btnPulse{from{transform:scale(1)}to{transform:scale(1.1)}}
+
+/* ── RULES ── */
+.rule-box{background:white;border-radius:24px;padding:22px;box-shadow:var(--shadow);max-width:700px;margin:0 auto 18px;border-right:6px solid var(--primary);}
+.rule-box h3{font-size:1.2rem;font-weight:900;color:var(--primary);margin-bottom:12px;}
+.rule-item{background:var(--bg);border-radius:14px;padding:12px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;font-size:.95rem;}
+.rule-icon{font-size:1.4rem;}
+.formula-box{background:linear-gradient(135deg,var(--secondary),#26A69A);color:white;border-radius:20px;padding:18px;text-align:center;font-size:1.3rem;font-weight:900;box-shadow:0 6px 20px rgba(78,205,196,.35);max-width:500px;margin:0 auto 18px;}
+
+/* ── QUIZ ── */
+.quiz-container{max-width:660px;margin:0 auto;}
+.quiz-progress{display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.progress-dot{width:13px;height:13px;border-radius:50%;background:#E5E7EB;transition:all .3s;}
+.progress-dot.done{background:var(--green);transform:scale(1.2);}
+.progress-dot.current{background:var(--primary);transform:scale(1.3);}
+.progress-dot.wrong-done{background:#EF4444;}
+
+.quiz-card{background:white;border-radius:26px;padding:26px 22px;box-shadow:var(--shadow);text-align:center;transition:all .3s;}
+.quiz-card.correct{border:4px solid var(--green);background:#F0FFF4;}
+.quiz-card.wrong{border:4px solid #EF4444;background:#FFF5F5;}
+
+.quiz-question-ar{font-size:1.2rem;font-weight:900;color:var(--primary);margin-bottom:2px;}
+.quiz-question-en{font-size:.85rem;color:#888;font-family:'Fredoka One',sans-serif;margin-bottom:10px;}
+.quiz-word{font-size:3rem;font-weight:900;margin:6px 0;line-height:1;}
+.quiz-translation{font-size:.95rem;color:#888;margin-bottom:14px;font-family:'Fredoka One',sans-serif;}
+
+.quiz-sound-btn{background:var(--primary);color:white;border:none;border-radius:50px;padding:9px 22px;font-size:.95rem;font-weight:700;cursor:pointer;margin-bottom:16px;transition:all .2s;display:inline-flex;align-items:center;gap:7px;font-family:'Tajawal',sans-serif;min-width:160px;justify-content:center;}
+.quiz-sound-btn:hover:not(:disabled){transform:scale(1.05);}
+.quiz-sound-btn:disabled{opacity:.65;cursor:wait;}
+.quiz-sound-btn.playing{animation:btnPulse .55s infinite alternate;background:#c0392b;}
+
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.option-btn{background:var(--bg);border:3px solid #E5E7EB;border-radius:18px;padding:13px 8px;font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.option-btn:hover:not(:disabled){transform:scale(1.03);border-color:var(--primary);}
+.option-btn.correct-ans{background:#D1FAE5;border-color:var(--green);color:var(--green);}
+.option-btn.wrong-ans{background:#FEE2E2;border-color:#EF4444;color:#EF4444;}
+.option-btn:disabled{cursor:default;}
+.option-arabic{font-size:1.4rem;}.option-english{font-size:.68rem;color:#999;font-family:'Fredoka One',sans-serif;}
+
+.feedback-msg{margin-top:12px;font-size:1.15rem;font-weight:900;min-height:32px;}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.next-btn{background:var(--secondary);color:white;border:none;border-radius:50px;padding:11px 34px;font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:13px;transition:all .2s;display:none;}
+.next-btn.visible{display:inline-block;animation:popIn .3s ease;}
+.next-btn:hover{transform:scale(1.05);}
+
+.score-bar{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.score-pill{background:white;border-radius:50px;padding:6px 16px;box-shadow:0 3px 10px rgba(0,0,0,.1);display:flex;align-items:center;gap:5px;font-weight:700;}
+
+/* ── RESULT + RATING ── */
+.result-screen{display:none;text-align:center;padding:30px 16px 40px;max-width:600px;margin:0 auto;}
+.result-screen.show{display:block;animation:fadeIn .5s ease;}
+.result-emoji{font-size:5rem;margin-bottom:10px;}
+.result-title{font-size:1.9rem;font-weight:900;color:var(--primary);margin-bottom:4px;}
+.result-score-text{font-size:1.1rem;color:#555;margin-bottom:24px;}
+
+/* Rating card */
+.rating-card{
+  background:white;border-radius:24px;padding:26px 22px;
+  box-shadow:var(--shadow);margin-bottom:20px;
+  border-top:6px solid var(--accent);
+}
+.rating-card h3{font-size:1.25rem;font-weight:900;color:var(--text);margin-bottom:6px;}
+.rating-card p{font-size:.85rem;color:#888;margin-bottom:6px;line-height:1.5;}
+
+/* Stars */
+.stars-row{display:flex;justify-content:center;gap:8px;margin:4px 0 6px;}
+.star-btn{
+  font-size:2.8rem;background:none;border:none;cursor:pointer;
+  transition:transform .12s;line-height:1;padding:2px;
+  filter:grayscale(1) brightness(.7);
+}
+.star-btn:hover,.star-btn.hover,.star-btn.active{
+  filter:grayscale(0) brightness(1);
+  transform:scale(1.25);
+}
+
+/* Comment box */
+.comment-label{font-size:.92rem;font-weight:700;color:var(--text);margin-bottom:8px;display:block;text-align:right;}
+.comment-box{width:100%;border:2px solid #E5E7EB;border-radius:14px;padding:12px 14px;font-family:'Tajawal',sans-serif;font-size:.95rem;resize:vertical;min-height:90px;outline:none;transition:border .2s;direction:rtl;}
+.comment-box:focus{border-color:var(--primary);}
+.submit-rating-btn{
+  background:linear-gradient(135deg,var(--primary),#FF8C42);
+  color:white;border:none;border-radius:50px;
+  padding:13px 36px;font-family:'Tajawal',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;margin-top:14px;
+  transition:all .2s;box-shadow:0 4px 16px rgba(255,107,53,.35);width:100%;
+}
+.submit-rating-btn:hover:not(:disabled){transform:scale(1.03);}
+.submit-rating-btn:disabled{opacity:.45;cursor:default;}
+
+/* Thank you */
+.thankyou-box{display:none;background:linear-gradient(135deg,var(--green),#16A34A);color:white;border-radius:20px;padding:22px;margin-bottom:16px;}
+.thankyou-box.show{display:block;animation:popIn .4s ease;}
+.thankyou-box h3{font-size:1.4rem;font-weight:900;margin-bottom:6px;}
+.thankyou-box p{font-size:.9rem;opacity:.9;}
+
+/* Ratings display */
+.ratings-list{margin-top:10px;text-align:right;}
+.ratings-list-title{font-weight:900;font-size:1rem;margin-bottom:12px;color:var(--text);display:flex;align-items:center;gap:6px;}
+.rating-item{background:white;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 12px rgba(0,0,0,.08);border-right:4px solid var(--accent);}
+.rating-item .ri-stars{font-size:1.2rem;margin-bottom:4px;}
+.rating-item .ri-comment{font-size:.9rem;color:#444;line-height:1.4;}
+.rating-item .ri-time{font-size:.72rem;color:#bbb;margin-top:5px;}
+
+.restart-btn{background:var(--primary);color:white;border:none;border-radius:50px;padding:12px 36px;font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(255,107,53,.35);margin-top:14px;}
+.restart-btn:hover{transform:scale(1.04);}
+
+/* ── CONFETTI ── */
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.confetti-piece{position:absolute;border-radius:2px;animation:fall 1.6s ease-out forwards;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+@media(max-width:500px){
+  header h1{font-size:1.5rem;}
+  .word-arabic,.quiz-word{font-size:1.5rem;}
+  .option-arabic{font-size:1.2rem;}
+}
+</style>
+</head>
+<body>
+<div class="bg-deco"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<header>
+  <div class="teacher-badge">
+    ✨ إعداد الأستاذة: <strong>نوران محمد</strong> &nbsp;|&nbsp; Teacher: <strong>Nouran Mohamed</strong> ✨
+  </div>
+  <h1>المفرد والمثنى</h1>
+  <p>Singular &amp; Dual — درس ممتع للصف الأول 🎒</p>
+  <div class="emoji-row">👁️ 🦶 ✋ 👂</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('lesson',this)">
+    📖 الدرس<br><span style="font-size:.65rem;font-weight:400;opacity:.85;font-family:'Fredoka One',sans-serif;">Lesson</span>
+  </button>
+  <button class="tab-btn" onclick="showTab('rules',this)">
+    📌 القاعدة<br><span style="font-size:.65rem;font-weight:400;opacity:.85;font-family:'Fredoka One',sans-serif;">The Rule</span>
+  </button>
+  <button class="tab-btn" onclick="showTab('quiz',this)">
+    🎮 اختبار<br><span style="font-size:.65rem;font-weight:400;opacity:.85;font-family:'Fredoka One',sans-serif;">Quiz</span>
+  </button>
+</div>
+
+<!-- ══ LESSON ══ -->
+<div id="section-lesson" class="section active">
+  <div class="section-title">🔊 اضغط للاستماع — Click to Listen!</div>
+  <div class="words-grid">
+
+    <div class="word-card eye">
+      <div class="word-side">
+        <div class="word-img">👁️</div>
+        <div class="word-arabic" style="color:#FF6B35">عَيْن</div>
+        <div class="word-english">One Eye</div>
+        <div class="word-translation">عين واحدة</div>
+        <span class="word-type-badge badge-mufrad">مفرد • Singular</span>
+        <button class="play-btn" onclick="speak('عَيْن',this)">🔊 استمع</button>
+      </div>
+      <div class="arrow-icon">➡️</div>
+      <div class="word-side">
+        <div class="word-img-dual">👁️👁️</div>
+        <div class="word-arabic" style="color:#FF8C42">عَيْنَان</div>
+        <div class="word-english">Two Eyes</div>
+        <div class="word-translation">عينان اثنتان</div>
+        <span class="word-type-badge badge-muthanna">مثنى • Dual</span>
+        <button class="play-btn" onclick="speak('عَيْنَان',this)">🔊 استمع</button>
+      </div>
+    </div>
+
+    <div class="word-card foot">
+      <div class="word-side">
+        <div class="word-img">🦶</div>
+        <div class="word-arabic" style="color:#4ECDC4">قَدَم</div>
+        <div class="word-english">One Foot</div>
+        <div class="word-translation">قدم واحدة</div>
+        <span class="word-type-badge badge-mufrad">مفرد • Singular</span>
+        <button class="play-btn" onclick="speak('قَدَم',this)">🔊 استمع</button>
+      </div>
+      <div class="arrow-icon">➡️</div>
+      <div class="word-side">
+        <div class="word-img-dual">🦶🦶</div>
+        <div class="word-arabic" style="color:#26A69A">قَدَمَان</div>
+        <div class="word-english">Two Feet</div>
+        <div class="word-translation">قدمان اثنتان</div>
+        <span class="word-type-badge badge-muthanna">مثنى • Dual</span>
+        <button class="play-btn" onclick="speak('قَدَمَان',this)">🔊 استمع</button>
+      </div>
+    </div>
+
+    <div class="word-card hand">
+      <div class="word-side">
+        <div class="word-img">✋</div>
+        <div class="word-arabic" style="color:#A855F7">يَد</div>
+        <div class="word-english">One Hand</div>
+        <div class="word-translation">يد واحدة</div>
+        <span class="word-type-badge badge-mufrad">مفرد • Singular</span>
+        <button class="play-btn" onclick="speak('يَد',this)">🔊 استمع</button>
+      </div>
+      <div class="arrow-icon">➡️</div>
+      <div class="word-side">
+        <div class="word-img-dual">✋✋</div>
+        <div class="word-arabic" style="color:#7C3AED">يَدَان</div>
+        <div class="word-english">Two Hands</div>
+        <div class="word-translation">يدان اثنتان</div>
+        <span class="word-type-badge badge-muthanna">مثنى • Dual</span>
+        <button class="play-btn" onclick="speak('يَدَان',this)">🔊 استمع</button>
+      </div>
+    </div>
+
+    <div class="word-card ear">
+      <div class="word-side">
+        <div class="word-img">👂</div>
+        <div class="word-arabic" style="color:#22C55E">أُذُن</div>
+        <div class="word-english">One Ear</div>
+        <div class="word-translation">أذن واحدة</div>
+        <span class="word-type-badge badge-mufrad">مفرد • Singular</span>
+        <button class="play-btn" onclick="speak('أُذُن',this)">🔊 استمع</button>
+      </div>
+      <div class="arrow-icon">➡️</div>
+      <div class="word-side">
+        <div class="word-img-dual">👂👂</div>
+        <div class="word-arabic" style="color:#16A34A">أُذُنَان</div>
+        <div class="word-english">Two Ears</div>
+        <div class="word-translation">أذنان اثنتان</div>
+        <span class="word-type-badge badge-muthanna">مثنى • Dual</span>
+        <button class="play-btn" onclick="speak('أُذُنَان',this)">🔊 استمع</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ RULES ══ -->
+<div id="section-rules" class="section">
+  <div class="section-title">📌 القاعدة — The Rule</div>
+
+  <!-- Main definition box -->
+  <div class="rule-box" style="border-color:var(--secondary);background:linear-gradient(135deg,#E0FDF4,#CCFBF1);max-width:700px;margin:0 auto 18px;">
+    <h3 style="color:var(--secondary);font-size:1.3rem;">🔵 ما هو المثنى؟ — What is the Dual?</h3>
+    <div class="rule-item" style="background:white;font-size:1rem;">
+      <span class="rule-icon">✨</span>
+      <div>
+        <strong>المثنى</strong> هو الاسم الذي يدل على <strong style="color:var(--primary)">اثنين فقط</strong>،
+        ونعرفه لأننا نُضيف عليه <strong style="color:var(--secondary);font-size:1.2rem;">ان</strong> في آخره.<br>
+        <span style="font-family:'Fredoka One',sans-serif;font-size:.82rem;color:#666;">
+          The dual means <strong>exactly two</strong> of something — we add <strong>ان</strong> to the end of the word!
+        </span>
+      </div>
+    </div>
+    <div class="rule-item" style="background:white;">
+      <span class="rule-icon">👉</span>
+      <div>
+        <strong>المفرد</strong> = كلمة واحدة (1 شيء) &nbsp;→&nbsp; <strong>المثنى</strong> = نفس الكلمة + <strong style="color:var(--secondary);font-size:1.3rem;">ان</strong> (2 شيء)<br>
+        <span style="font-family:'Fredoka One',sans-serif;font-size:.8rem;color:#666;">Singular (1 thing) → Add <strong>ان</strong> → Dual (2 things)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    المفرد + <span style="font-size:1.8rem;background:rgba(255,255,255,.3);border-radius:10px;padding:2px 12px;">ان</span> = المثنى<br>
+    <span style="font-size:.85rem;opacity:.85;font-weight:400">Singular + ان = Dual (two of something)</span>
+  </div>
+
+  <!-- Visual مثنى explanation -->
+  <div class="rule-box" style="border-color:var(--accent);background:#FFFBEB;max-width:700px;margin:0 auto 18px;">
+    <h3 style="color:#B45309;">🟡 كيف نعرف المثنى؟ — How do we spot the Dual?</h3>
+    <div class="rule-item" style="background:white;font-size:1rem;">
+      <span class="rule-icon">🔍</span>
+      <div>
+        انظر آخر الكلمة — هل تنتهي بـ <strong style="color:var(--secondary);font-size:1.4rem;">ان</strong>؟<br>
+        إذا نعم ← هي <strong>مثنى</strong> (اثنان)!<br>
+        <span style="font-family:'Fredoka One',sans-serif;font-size:.8rem;color:#666;">Look at the end of the word — does it end with <strong>ان</strong>? Then it's Dual!</span>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px;">
+      <div style="background:white;border-radius:16px;padding:12px 20px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.1);border:2px solid var(--secondary);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--text);">عَيْن<span style="color:var(--secondary);background:#CCFBF1;border-radius:8px;padding:0 6px;">ان</span></div>
+        <div style="font-size:.75rem;color:#999;font-family:'Fredoka One',sans-serif;">عينان = two eyes ✅ مثنى</div>
+      </div>
+      <div style="background:white;border-radius:16px;padding:12px 20px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.1);border:2px solid var(--primary);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--text);">عَيْن</div>
+        <div style="font-size:.75rem;color:#999;font-family:'Fredoka One',sans-serif;">عين = one eye — مفرد</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <h3>✏️ أمثلة — Examples</h3>
+    <div class="rule-item"><span class="rule-icon">👁️</span><div style="flex:1"><strong>عَيْن</strong> (one eye) ←→ <strong>عَيْن<span style="color:var(--secondary)">ان</span></strong> (two eyes)</div><button class="play-btn" onclick="speak('عَيْن، عَيْنَان',this)" style="min-width:56px;padding:6px 10px">🔊</button></div>
+    <div class="rule-item"><span class="rule-icon">🦶</span><div style="flex:1"><strong>قَدَم</strong> (one foot) ←→ <strong>قَدَم<span style="color:var(--secondary)">ان</span></strong> (two feet)</div><button class="play-btn" onclick="speak('قَدَم، قَدَمَان',this)" style="min-width:56px;padding:6px 10px">🔊</button></div>
+    <div class="rule-item"><span class="rule-icon">✋</span><div style="flex:1"><strong>يَد</strong> (one hand) ←→ <strong>يَد<span style="color:var(--secondary)">ان</span></strong> (two hands)</div><button class="play-btn" onclick="speak('يَد، يَدَان',this)" style="min-width:56px;padding:6px 10px">🔊</button></div>
+    <div class="rule-item"><span class="rule-icon">👂</span><div style="flex:1"><strong>أُذُن</strong> (one ear) ←→ <strong>أُذُن<span style="color:var(--secondary)">ان</span></strong> (two ears)</div><button class="play-btn" onclick="speak('أُذُن، أُذُنَان',this)" style="min-width:56px;padding:6px 10px">🔊</button></div>
+  </div>
+  <div class="rule-box" style="border-color:var(--secondary)">
+    <h3 style="color:var(--secondary)">💡 تذكر! — Remember!</h3>
+    <div class="rule-item"><span class="rule-icon">1️⃣</span><div><strong>مفرد</strong> = شيء واحد (Singular) — بدون ان في الآخر</div></div>
+    <div class="rule-item"><span class="rule-icon">2️⃣</span><div><strong>مثنى</strong> = شيئان اثنان (Dual) — يُضاف <strong style="color:var(--primary);font-size:1.1rem;">ان</strong> في الآخر</div></div>
+    <div class="rule-item"><span class="rule-icon">📝</span><div>Arabic: مفرد (1) ← مثنى (2) ← جمع (3+)</div></div>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div id="section-quiz" class="section">
+  <div class="score-bar">
+    <div class="score-pill">✅ <span id="scoreCorrect">0</span></div>
+    <div class="score-pill">❌ <span id="scoreWrong">0</span></div>
+    <div class="score-pill">🎯 السؤال <span id="qNum">1</span>/<span id="qTotal">8</span></div>
+  </div>
+  <div class="quiz-progress" id="quizProgress"></div>
+
+  <div class="quiz-container">
+    <!-- Quiz Card -->
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-question-ar" id="quizQuestionAr"></div>
+      <div class="quiz-question-en" id="quizQuestionEn"></div>
+      <div class="quiz-word" id="quizWord"></div>
+      <div class="quiz-translation" id="quizTranslation"></div>
+      <button class="quiz-sound-btn" id="quizSoundBtn" onclick="speakCurrent()">🔊 استمع — Listen</button>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-msg" id="feedbackMsg"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">التالي ➡️</button>
+    </div>
+
+    <!-- Result + Rating -->
+    <div class="result-screen" id="resultScreen">
+      <div class="result-emoji" id="resultEmoji">🌟</div>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-score-text" id="resultScoreText"></div>
+
+      <!-- ★ RATING CARD ★ -->
+      <div class="rating-card" id="ratingCard">
+        <div style="font-size:2.5rem;margin-bottom:8px">📝</div>
+        <h3>قيّم الدرس — Rate This Lesson</h3>
+        <p>رأيك يهمنا يا طالبنا العزيز! 💕<br><span style="font-family:'Fredoka One',sans-serif;font-size:.8rem">Your opinion matters, dear student!</span></p>
+
+        <div style="margin:18px 0 6px;font-size:.95rem;font-weight:700;color:#555">
+          كم نجمة تعطي الدرس؟ — How many stars?
+        </div>
+        <div class="stars-row" id="starsRow">
+          <button class="star-btn" onmouseover="hoverStars(1)" onmouseout="hoverStars(0)" onclick="setRating(1)" id="star1">☆</button>
+          <button class="star-btn" onmouseover="hoverStars(2)" onmouseout="hoverStars(0)" onclick="setRating(2)" id="star2">☆</button>
+          <button class="star-btn" onmouseover="hoverStars(3)" onmouseout="hoverStars(0)" onclick="setRating(3)" id="star3">☆</button>
+          <button class="star-btn" onmouseover="hoverStars(4)" onmouseout="hoverStars(0)" onclick="setRating(4)" id="star4">☆</button>
+          <button class="star-btn" onmouseover="hoverStars(5)" onmouseout="hoverStars(0)" onclick="setRating(5)" id="star5">☆</button>
+        </div>
+        <div style="font-size:1rem;font-weight:900;min-height:28px;margin-bottom:16px;color:var(--primary)" id="ratingLabel"></div>
+
+        <label class="comment-label">💬 اكتب تعليقك — Write your comment (optional):</label>
+        <textarea class="comment-box" id="commentBox" placeholder="مثلاً: الدرس ممتع جداً! / The lesson was fun! 🌟"></textarea>
+
+        <button class="submit-rating-btn" id="submitRatingBtn" onclick="submitRating()" disabled>
+          ✈️ إرسال التقييم — Submit Rating
+        </button>
+      </div>
+
+      <!-- Thank you message -->
+      <div class="thankyou-box" id="thankyouBox">
+        <h3>🎉 شكراً على تقييمك!</h3>
+        <p>Thank you for your feedback! — رأيك يساعدنا على التطوير 💕</p>
+      </div>
+
+      <!-- Previous ratings -->
+      <div class="ratings-list" id="ratingsList"></div>
+
+      <button class="restart-btn" onclick="restartQuiz()">🔄 مرة أخرى — Play Again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  SPEECH ENGINE — Female Arabic voice guaranteed
+//  Strategy: pick best female Arabic voice available,
+//  fall back to any Arabic, fall back to speaking slowly
+// ════════════════════════════════════════════════════════
+
+let allVoices = [];
+let femaleArVoice = null;
+let activeBtn = null;
+let currentWordText = '';
+let currentQuestionText = '';
+
+// Female Arabic voice keywords
+const FEMALE_KEYWORDS = ['female','woman','fatima','zira','hala','laila','maryam','sara','dina','nora','leila','samira','amira'];
+const MALE_KEYWORDS   = ['male','man','omar','ali','hassan','kareem','david','james','mark'];
+
+function isFemale(v) {
+  const n = (v.name + v.lang).toLowerCase();
+  if (FEMALE_KEYWORDS.some(k => n.includes(k))) return true;
+  if (MALE_KEYWORDS.some(k => n.includes(k))) return false;
+  return null; // unknown
+}
+
+function pickFemaleArabicVoice(voices) {
+  const ar = voices.filter(v => v.lang.startsWith('ar'));
+  // 1. Known female Arabic voice
+  let v = ar.find(v => isFemale(v) === true);
+  if (v) return v;
+  // 2. Any Arabic voice that isn't explicitly male
+  v = ar.find(v => isFemale(v) !== false);
+  if (v) return v;
+  // 3. Any Arabic voice
+  if (ar.length) return ar[0];
+  // 4. Use a female English voice to read phonetically
+  const enFemale = voices.find(v => v.lang.startsWith('en') && isFemale(v) === true);
+  return enFemale || null;
+}
+
+function loadVoices() {
+  if (!window.speechSynthesis) return;
+  const v = window.speechSynthesis.getVoices();
+  if (v.length) {
+    allVoices = v;
+    femaleArVoice = pickFemaleArabicVoice(v);
+  }
+}
+
+// Call loadVoices several times — Chrome is async
+if (window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+  [100, 400, 900, 2000, 4000].forEach(t => setTimeout(loadVoices, t));
+}
+
+// ── Core speak function ──────────────────────────────────
+function speak(text, btn) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+
+  if (activeBtn) { activeBtn.classList.remove('playing'); activeBtn.disabled = false; }
+  activeBtn = btn || null;
+  if (btn) { btn.classList.add('playing'); btn.disabled = true; }
+
+  // Re-pick voice fresh each time
+  loadVoices();
+
+  setTimeout(() => {
+    const utter = new SpeechSynthesisUtterance(text);
+
+    if (femaleArVoice && femaleArVoice.lang.startsWith('ar')) {
+      // Arabic female voice found ✓
+      utter.voice = femaleArVoice;
+      utter.lang  = femaleArVoice.lang;
+      utter.rate  = 0.78;
+      utter.pitch = 1.15; // slightly higher = more feminine
+    } else if (femaleArVoice) {
+      // Fallback: female English voice reads phonetic Arabic
+      utter.voice = femaleArVoice;
+      utter.lang  = 'en-US';
+      utter.rate  = 0.72;
+      utter.pitch = 1.2;
+    } else {
+      // Last resort: default voice
+      utter.lang  = 'ar-SA';
+      utter.rate  = 0.78;
+      utter.pitch = 1.15;
+    }
+
+    utter.volume = 1;
+
+    const done = () => {
+      if (btn) { btn.classList.remove('playing'); btn.disabled = false; }
+      if (activeBtn === btn) activeBtn = null;
+    };
+
+    // Chrome bug: sometimes speech stops silently → timeout
+    let started = false;
+    const timeout = setTimeout(() => { if (!started) done(); }, 3000);
+    utter.onstart = () => { started = true; clearTimeout(timeout); };
+    utter.onend   = () => { clearTimeout(timeout); done(); };
+    utter.onerror = () => { clearTimeout(timeout); done(); };
+
+    // Chrome 15s pause bug fix
+    const ticker = setInterval(() => {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+    }, 5000);
+    utter.onend = () => { clearInterval(ticker); clearTimeout(timeout); done(); };
+
+    window.speechSynthesis.speak(utter);
+  }, 90);
+}
+
+// Read full question then the word
+function speakFullQuestion(questionAr, questionEn, word) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+
+  const sb = document.getElementById('quizSoundBtn');
+  if (sb) { sb.classList.add('playing'); sb.disabled = true; }
+
+  const finish = () => {
+    if (sb) { sb.classList.remove('playing'); sb.disabled = false; }
+  };
+
+  // Speak Arabic question → pause → word
+  const full = questionAr + '... ' + word;
+  speak(full, sb);
+}
+
+function speakCurrent() {
+  speakFullQuestion(currentQuestionText, '', currentWordText);
+}
+
+// ════════════════════════════════════════════════════════
+//  TABS
+// ════════════════════════════════════════════════════════
+function showTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (name === 'quiz') initQuiz();
+}
+
+// ════════════════════════════════════════════════════════
+//  QUIZ DATA
+// ════════════════════════════════════════════════════════
+const wordData = [
+  { mufrad:'عَيْن',  muthanna:'عَيْنَان', en_m:'one eye',   en_d:'two eyes',  emoji:'👁️' },
+  { mufrad:'قَدَم',  muthanna:'قَدَمَان', en_m:'one foot',  en_d:'two feet',  emoji:'🦶' },
+  { mufrad:'يَد',    muthanna:'يَدَان',   en_m:'one hand',  en_d:'two hands', emoji:'✋' },
+  { mufrad:'أُذُن', muthanna:'أُذُنَان', en_m:'one ear',   en_d:'two ears',  emoji:'👂' },
+];
+
+// Questions with Arabic + English text
+const qTypes = [
+  { ar: 'ما هو مثنى؟', en: 'What is the DUAL? (2 things)', type: 'dual' },
+  { ar: 'ما هو مفرد؟', en: 'What is the SINGULAR? (1 thing)', type: 'single' },
+];
+
+let questions=[], currentQ=0, score=0, wrongCount=0, answered=false;
+
+function buildQuestions() {
+  const qs = [];
+  wordData.forEach(w => {
+    // Q: given mufrad → find muthanna
+    const w1 = wordData.filter(x=>x!==w).sort(()=>Math.random()-.5).slice(0,3)
+                       .map(x=>({arabic:x.muthanna, english:x.en_d}));
+    qs.push({
+      qAr: qTypes[0].ar, qEn: qTypes[0].en,
+      emoji: w.emoji,
+      show: w.mufrad, audio: w.mufrad, trans: w.en_m,
+      correct: {arabic:w.muthanna, english:w.en_d},
+      wrongs: w1
+    });
+    // Q: given muthanna → find mufrad
+    const w2 = wordData.filter(x=>x!==w).sort(()=>Math.random()-.5).slice(0,3)
+                       .map(x=>({arabic:x.mufrad, english:x.en_m}));
+    qs.push({
+      qAr: qTypes[1].ar, qEn: qTypes[1].en,
+      emoji: w.emoji,
+      show: w.muthanna, audio: w.muthanna, trans: w.en_d,
+      correct: {arabic:w.mufrad, english:w.en_m},
+      wrongs: w2
+    });
+  });
+  return qs.sort(() => Math.random() - .5);
+}
+
+function initQuiz() {
+  questions = buildQuestions();
+  currentQ=0; score=0; wrongCount=0; answered=false;
+  document.getElementById('scoreCorrect').textContent = 0;
+  document.getElementById('scoreWrong').textContent   = 0;
+  document.getElementById('qTotal').textContent       = questions.length;
+  document.getElementById('resultScreen').classList.remove('show');
+  document.getElementById('quizCard').style.display   = 'block';
+  // Reset rating
+  selectedRating = 0;
+  const thankyou = document.getElementById('thankyouBox');
+  const rCard    = document.getElementById('ratingCard');
+  const sList    = document.getElementById('ratingsList');
+  if (thankyou) thankyou.classList.remove('show');
+  if (rCard)    rCard.style.display = '';
+  const submitBtn = document.getElementById('submitRatingBtn');
+  const cBox      = document.getElementById('commentBox');
+  if (submitBtn) submitBtn.disabled = true;
+  if (cBox)      cBox.value = '';
+  updateStars(0);
+  if (sList) renderRatingsList();
+  buildDots();
+  renderQ();
+}
+
+function buildDots() {
+  const c = document.getElementById('quizProgress'); c.innerHTML='';
+  questions.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'progress-dot' + (i===0?' current':'');
+    d.id = 'dot-'+i; c.appendChild(d);
+  });
+}
+
+function renderQ() {
+  if (currentQ >= questions.length) { showResult(); return; }
+  const q = questions[currentQ];
+  answered = false;
+  currentWordText     = q.audio;
+  currentQuestionText = q.qAr;
+
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('quizQuestionAr').textContent = q.emoji + ' ' + q.qAr;
+  document.getElementById('quizQuestionEn').textContent = q.qEn;
+  document.getElementById('quizWord').textContent       = q.show;
+  document.getElementById('quizTranslation').textContent = q.trans;
+  document.getElementById('feedbackMsg').textContent    = '';
+  document.getElementById('feedbackMsg').style.color   = '';
+  document.getElementById('nextBtn').classList.remove('visible');
+  document.getElementById('quizCard').className        = 'quiz-card';
+
+  const sb = document.getElementById('quizSoundBtn');
+  sb.disabled = false; sb.classList.remove('playing');
+
+  const opts = [
+    {...q.correct, isCorrect:true},
+    ...q.wrongs.map(w => ({...w, isCorrect:false}))
+  ].sort(() => Math.random() - .5);
+
+  const grid = document.getElementById('optionsGrid'); grid.innerHTML = '';
+  opts.forEach(opt => {
+    const b = document.createElement('button'); b.className = 'option-btn';
+    b.innerHTML = `<span class="option-arabic">${opt.arabic}</span><span class="option-english">${opt.english}</span>`;
+    b.onclick = () => checkAns(opt.isCorrect, opt.arabic, b);
+    grid.appendChild(b);
+  });
+
+  // Auto-play: read question then word
+  setTimeout(() => {
+    const fullText = q.qAr + ' ... ' + q.audio;
+    speak(fullText, document.getElementById('quizSoundBtn'));
+  }, 800);
+}
+
+function checkAns(isCorrect, arabic, btn) {
+  if (answered) return; answered = true;
+  document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+  const q = questions[currentQ];
+  const dot = document.getElementById('dot-' + currentQ);
+
+  if (isCorrect) {
+    btn.classList.add('correct-ans');
+    document.getElementById('quizCard').classList.add('correct');
+    document.getElementById('feedbackMsg').textContent = '✅ ممتاز! Excellent! 🌟';
+    document.getElementById('feedbackMsg').style.color = '#22C55E';
+    score++; document.getElementById('scoreCorrect').textContent = score;
+    if (dot) { dot.classList.remove('current'); dot.classList.add('done'); }
+    setTimeout(() => speak(arabic, null), 400);
+    if (score === questions.length) launchConfetti();
+  } else {
+    btn.classList.add('wrong-ans');
+    document.getElementById('quizCard').classList.add('wrong');
+    document.querySelectorAll('.option-btn').forEach(b => {
+      if (b.querySelector('.option-arabic').textContent === q.correct.arabic) b.classList.add('correct-ans');
+    });
+    document.getElementById('feedbackMsg').textContent = '❌ حاول مرة أخرى! Try again! 💪';
+    document.getElementById('feedbackMsg').style.color = '#EF4444';
+    wrongCount++; document.getElementById('scoreWrong').textContent = wrongCount;
+    if (dot) { dot.classList.remove('current'); dot.classList.add('wrong-done'); }
+    setTimeout(() => speak(q.correct.arabic, null), 400);
+  }
+  document.getElementById('nextBtn').classList.add('visible');
+}
+
+function nextQuestion() {
+  currentQ++;
+  const nd = document.getElementById('dot-' + currentQ);
+  if (nd) nd.classList.add('current');
+  renderQ();
+}
+
+function showResult() {
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('resultScreen').classList.add('show');
+  const pct = Math.round((score / questions.length) * 100);
+  let emoji='💪', title='تدرب أكثر! Keep Practicing!';
+  if (pct===100){ emoji='🏆'; title='ممتاز جداً! Perfect!'; launchConfetti(); }
+  else if (pct>=75){ emoji='🎉'; title='جيد جداً! Very Good!'; launchConfetti(); }
+  else if (pct>=50){ emoji='👍'; title='جيد! Good!'; }
+  document.getElementById('resultEmoji').textContent      = emoji;
+  document.getElementById('resultTitle').textContent      = title;
+  document.getElementById('resultScoreText').textContent  = `${score} / ${questions.length} — ${pct}%`;
+  // Reset rating form fresh for this session
+  selectedRating = 0;
+  updateStars(0);
+  const rCard = document.getElementById('ratingCard');
+  const tBox  = document.getElementById('thankyouBox');
+  if (rCard) rCard.style.display = '';
+  if (tBox)  tBox.classList.remove('show');
+  const submitBtn = document.getElementById('submitRatingBtn');
+  const cBox      = document.getElementById('commentBox');
+  if (submitBtn) submitBtn.disabled = true;
+  if (cBox)      cBox.value = '';
+  const lbl = document.getElementById('ratingLabel');
+  if (lbl) lbl.textContent = '';
+  renderRatingsList();
+  // Speak result
+  setTimeout(() => speak(title, null), 700);
+}
+
+function restartQuiz() { initQuiz(); }
+
+// ════════════════════════════════════════════════════════
+//  RATING SYSTEM
+// ════════════════════════════════════════════════════════
+let selectedRating = 0;
+const allRatings = [];
+
+const ratingLabels = [
+  '😟 ضعيف جداً — Very Poor',
+  '😕 ضعيف — Poor',
+  '😐 مقبول — OK',
+  '😊 جيد — Good',
+  '🤩 ممتاز جداً! — Excellent!'
+];
+
+function hoverStars(n) {
+  for (let i = 1; i <= 5; i++) {
+    const s = document.getElementById('star' + i);
+    if (!s) continue;
+    if (n === 0) {
+      // restore to selected state
+      s.textContent = i <= selectedRating ? '⭐' : '☆';
+      s.classList.toggle('active', i <= selectedRating);
+      s.classList.remove('hover');
+    } else {
+      s.textContent = i <= n ? '⭐' : '☆';
+      s.classList.toggle('hover', i <= n);
+    }
+  }
+}
+
+function setRating(n) {
+  selectedRating = n;
+  updateStars(n);
+  const lbl = document.getElementById('ratingLabel');
+  if (lbl) lbl.textContent = ratingLabels[n - 1] || '';
+  const btn = document.getElementById('submitRatingBtn');
+  if (btn) btn.disabled = false;
+}
+
+function updateStars(n) {
+  for (let i = 1; i <= 5; i++) {
+    const s = document.getElementById('star' + i);
+    if (!s) continue;
+    s.textContent = i <= n ? '⭐' : '☆';
+    s.classList.toggle('active', i <= n);
+    s.classList.remove('hover');
+  }
+}
+
+function submitRating() {
+  if (!selectedRating) return;
+  const comment = (document.getElementById('commentBox').value || '').trim();
+  const now = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+  allRatings.unshift({ stars: selectedRating, comment, time: now });
+
+  document.getElementById('ratingCard').style.display = 'none';
+  document.getElementById('thankyouBox').classList.add('show');
+  renderRatingsList();
+  launchConfetti();
+  speak('شكراً على تقييمك!', null);
+}
+
+function renderRatingsList() {
+  const el = document.getElementById('ratingsList');
+  if (!el) return;
+  if (!allRatings.length) { el.innerHTML = ''; return; }
+  let html = '<div class="ratings-list-title">📋 آراء الطلاب — Student Reviews</div>';
+  allRatings.forEach(r => {
+    const filled = '⭐'.repeat(r.stars);
+    const empty  = '☆'.repeat(5 - r.stars);
+    html += `<div class="rating-item">
+      <div class="ri-stars">${filled}${empty}</div>
+      ${r.comment ? `<div class="ri-comment">"${r.comment}"</div>` : ''}
+      <div class="ri-time">🕐 ${r.time}</div>
+    </div>`;
+  });
+  el.innerHTML = html;
+}
+
+// Init
+window.addEventListener('DOMContentLoaded', () => {
+  updateStars(0);
+  document.getElementById('qTotal').textContent = wordData.length * 2;
+});
+
+// ════════════════════════════════════════════════════════
+//  CONFETTI
+// ════════════════════════════════════════════════════════
+function launchConfetti() {
+  const colors = ['#FF6B35','#4ECDC4','#FFE66D','#A855F7','#22C55E','#FF8C42','#60A5FA'];
+  const c = document.getElementById('confettiContainer');
+  for (let i=0; i<90; i++) {
+    const p = document.createElement('div'); p.className='confetti-piece';
+    p.style.cssText=`left:${Math.random()*100}%;top:-20px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${8+Math.random()*10}px;height:${8+Math.random()*10}px;border-radius:${Math.random()>.5?'50%':'3px'};animation-delay:${Math.random()*1.2}s;animation-duration:${1.4+Math.random()*1}s;`;
+    c.appendChild(p); setTimeout(()=>p.remove(), 2800);
+  }
+}
+</script>
+</body>
+</html>
